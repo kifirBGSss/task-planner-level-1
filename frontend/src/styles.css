@@ -1,0 +1,206 @@
+:root {
+    font: 16px/1.5 "Segoe UI", Arial, sans-serif;
+    color: #111524;
+    background: #f5f8fc;
+    font-synthesis: none;
+    color-scheme: light;
+    --line: #b7c2d5;
+    --muted: #4b5872;
+    --accent: #153ded;
+    --accent-hover: #102fc1;
+    --form-bg: #e0e9fb;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled, select:disabled { cursor: default; opacity: .62; }
+:is(button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+h1, h2, p { margin: 0; }
+
+.shell {
+    width: min(1456px, calc(100% - clamp(32px, 6vw, 80px)));
+    margin-inline: auto;
+}
+
+.top-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-block: clamp(28px, 4vw, 64px) clamp(16px, 2.5vw, 32px);
+    border-bottom: clamp(4px, .55vw, 8px) solid var(--accent);
+}
+
+h1 {
+    font-size: clamp(35px, 7.7vw, 120px);
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: .96;
+}
+
+h2 {
+    font-size: clamp(26px, 3.2vw, 48px);
+    font-weight: 750;
+    letter-spacing: -.035em;
+    line-height: 1.08;
+}
+
+.export-button {
+    padding: 10px clamp(12px, 2vw, 24px);
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    font-size: clamp(14px, 1.45vw, 18px);
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.export-button:not(:disabled):hover { background: var(--form-bg); }
+
+.workspace {
+    display: grid;
+    grid-template-columns: clamp(272px, 24vw, 368px) minmax(0, 1fr);
+    gap: clamp(24px, 2.8vw, 36px);
+    align-items: start;
+    padding-block: clamp(22px, 2.8vw, 42px) 32px;
+}
+
+.form-panel {
+    background: var(--form-bg);
+    border: 1px solid #d5e0f6;
+    padding: clamp(16px, 2vw, 28px);
+}
+
+.form-panel h2 { font-size: clamp(26px, 2.6vw, 40px); }
+.list-panel { min-width: 0; }
+.panel-heading { margin-block: 3px clamp(16px, 2vw, 28px); }
+
+form { display: grid; gap: 7px; margin-top: clamp(16px, 2vw, 30px); }
+label { font-weight: 650; }
+.optional { font-size: 14px; font-weight: 400; color: var(--muted); }
+input, textarea {
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid #7e8ba4;
+    border-radius: 2px;
+    color: inherit;
+    background: #fff;
+}
+textarea { resize: vertical; min-height: 80px; }
+input + label { margin-top: 9px; }
+.primary {
+    margin-top: 13px;
+    border: 0;
+    border-radius: 2px;
+    padding: 12px 13px;
+    background: var(--accent);
+    color: #fff;
+    font-size: clamp(16px, 1.5vw, 19px);
+    font-weight: 700;
+}
+.primary:not(:disabled):hover { background: var(--accent-hover); }
+
+.table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; text-align: left; }
+th, td {
+    padding: clamp(12px, 1.35vw, 19px) clamp(6px, 1vw, 12px);
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+}
+th { padding-top: 0; font-size: 15px; font-weight: 700; }
+th:first-child, td:first-child { padding-left: 0; }
+th:last-child, td:last-child { padding-right: 6px; text-align: right; }
+.task-name { width: 100%; min-width: 144px; overflow-wrap: anywhere; }
+.task-name strong { font-size: clamp(16px, 1.6vw, 22px); font-weight: 650; }
+.task-name span {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+.date {
+    color: var(--muted);
+    font: 14px/1.45 Consolas, "Courier New", monospace;
+    white-space: nowrap;
+}
+.task-status {
+    width: 112px;
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 6px 22px 6px 9px;
+    font-size: 14px;
+    font-weight: 650;
+    color: #fff;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(-45deg, transparent 50%, currentColor 50%);
+    background-position: right 12px center, right 8px center;
+    background-size: 4px 4px;
+    background-repeat: no-repeat;
+}
+.task-status.new { background-color: #583fca; }
+.task-status.in_progress { background-color: var(--accent); }
+.task-status.done { background-color: #48658f; }
+.task-status option { color: #111524; background: #fff; }
+.remove {
+    border: 1px solid #8593ac;
+    border-radius: 2px;
+    padding: 6px 10px;
+    color: inherit;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+}
+.remove:not(:disabled):hover { color: #842536; background: #fff1f4; border-color: #a55360; }
+.empty { padding-block: 21px; border-block: 1px solid var(--line); color: var(--muted); }
+.error {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 14px;
+    border: 1px solid #efc8ce;
+    color: #82243a;
+    background: #fff5f6;
+}
+.error button {
+    padding: 4px 9px;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 896px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 576px) {
+    .top-inner { align-items: center; gap: 8px; }
+    .export-button { padding-inline: 9px; }
+    table, tbody { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 7px;
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+    }
+    tbody tr:last-child { border-bottom: 1px solid var(--line); }
+    td, td:last-child { padding: 0; border: 0; }
+    .task-name { grid-column: 1 / -1; min-width: 0; }
+    .date { font-size: 12px; white-space: normal; }
+    .remove { padding-inline: 7px; }
+}
